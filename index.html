@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orange Data Mining - المهارات الرقمية</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: #f5f4f0;
+    color: #2c2c2a;
+    min-height: 100vh;
+  }
+  :root {
+    --orange: #f07800;
+    --orange-light: #fff4e6;
+    --orange-mid: #ff9a2e;
+    --dark: #2c2c2a;
+    --muted: #888780;
+    --border: rgba(0,0,0,0.12);
+    --surface: #f5f4f0;
+    --card: #ffffff;
+  }
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+  .header-band {
+    background: linear-gradient(135deg, #f07800 0%, #ff9a2e 100%);
+    border-radius: 20px;
+    padding: 2rem 2rem 1.5rem;
+    color: #fff;
+    margin-bottom: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-band::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .header-band::after {
+    content: '';
+    position: absolute;
+    bottom: -25px; right: 60px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .subject-tag {
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .lesson-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .teacher-name { font-size: 14px; opacity: 0.9; margin-bottom: 2px; }
+  .class-tag { font-size: 13px; opacity: 0.72; }
+  .big-emoji {
+    position: absolute;
+    top: 1.25rem; left: 1.75rem;
+    font-size: 60px;
+    opacity: 0.12;
+    line-height: 1;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+  }
+  .tab-btn:hover:not(.active) {
+    background: var(--orange-light);
+    color: var(--orange);
+    border-color: #f0a050;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-body {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+  }
+
+  .objectives-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .objectives-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+  }
+  .obj-icon {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--orange-light);
+    color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 0.75rem;
+  }
+  .why-item {
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .why-item.a { background: #fff4e6; border: 1px solid #f0c070; }
+  .why-item.b { background: #e6f1fb; border: 1px solid #85b7eb; }
+  .why-item.c { background: #eaf3de; border: 1px solid #97c459; }
+  .why-item.d { background: #fbeaf0; border: 1px solid #ed93b1; }
+  .why-item .em { font-size: 28px; margin-bottom: 6px; }
+  .why-item .wt { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .why-item.a .wt { color: #7a4800; }
+  .why-item.b .wt { color: #0c447c; }
+  .why-item.c .wt { color: #27500a; }
+  .why-item.d .wt { color: #72243e; }
+  .why-item .ws { font-size: 11px; color: #888; }
+
+  .pipeline-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .pipe-label-top { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pipe-node { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .pipe-box {
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    min-width: 90px;
+  }
+  .pipe-box.data { background: #185fa5; }
+  .pipe-box.process { background: #0f6e56; }
+  .pipe-box.model { background: #f07800; }
+  .pipe-box.visual { background: #993556; }
+  .pipe-lbl { font-size: 11px; color: var(--muted); }
+  .pipe-arrow { color: #aaa; font-size: 20px; padding: 0 6px; margin-bottom: 20px; }
+
+  .widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .widget-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .widget-card:hover, .widget-card.revealed {
+    border-color: var(--orange);
+    background: var(--orange-light);
+    transform: translateY(-2px);
+  }
+  .widget-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+  .widget-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .widget-desc { font-size: 11px; color: #888; display: none; line-height: 1.5; }
+  .widget-card.revealed .widget-desc { display: block; color: #7a4800; }
+  .click-hint { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .step-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .tip-box {
+    background: var(--orange-light);
+    border: 1px solid #f0a050;
+    border-right: 4px solid var(--orange);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 1.25rem;
+    font-size: 13px;
+    color: #7a4800;
+    line-height: 1.75;
+  }
+
+  .score-bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: var(--orange-light);
+    border-radius: 12px;
+    border: 1px solid #f0a050;
+    margin-bottom: 1.25rem;
+  }
+  .score-val { font-size: 22px; font-weight: 700; color: var(--orange); }
+  .score-label { font-size: 13px; color: var(--muted); }
+
+  .quiz-area { display: flex; flex-direction: column; gap: 1.1rem; }
+  .q-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .q-text { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 14px; line-height: 1.65; }
+  .q-options { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    background: var(--surface);
+    transition: all 0.18s;
+    color: #333;
+    font-family: inherit;
+    text-align: right;
+    width: 100%;
+  }
+  .q-opt:hover { background: var(--orange-light); border-color: var(--orange); color: var(--orange); }
+  .q-opt.correct { background: #eaf3de; border-color: #639922; color: #27500a; font-weight: 700; }
+  .q-opt.wrong { background: #fcebeb; border-color: #e24b4a; color: #791f1f; }
+  .q-opt.disabled { pointer-events: none; }
+  .q-letter {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-feedback {
+    margin-top: 12px; font-size: 13px; font-weight: 600;
+    padding: 10px 14px; border-radius: 10px; display: none;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: #eaf3de; color: #27500a; }
+  .q-feedback.no { background: #fcebeb; color: #791f1f; }
+
+  .final-msg {
+    display: none;
+    background: linear-gradient(135deg, #f07800, #ff9a2e);
+    color: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .final-msg.show { display: block; }
+  .final-msg .em { font-size: 40px; margin-bottom: 8px; }
+  .final-msg .ft { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .final-msg .fs { font-size: 14px; opacity: 0.88; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  @media (max-width: 500px) {
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .pipeline { gap: 4px; }
+    .pipe-box { min-width: 70px; font-size: 11px; padding: 8px 10px; }
+    .pipe-arrow { font-size: 14px; padding: 0 2px; }
+    .lesson-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header-band">
+    <div class="big-emoji">🍊</div>
+    <div class="subject-tag">📱 المهارات الرقمية · الصف الأول ثانوي</div>
+    <div class="lesson-title">Orange Data Mining</div>
+    <div class="teacher-name">المعلمة: تهاني سليم راغب أبو غوش</div>
+    <div class="class-tag">مبحث المهارات الرقمية</div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('objectives', this)">🎯 الأهداف</button>
+    <button class="tab-btn" onclick="switchTab('intro', this)">💡 التعريف</button>
+    <button class="tab-btn" onclick="switchTab('widgets', this)">🧩 المكوّنات</button>
+    <button class="tab-btn" onclick="switchTab('steps', this)">📋 خطوات العمل</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">✅ تقييم</button>
+  </div>
+
+  <!-- OBJECTIVES -->
+  <div id="sec-objectives" class="section active">
+    <div class="card">
+      <div class="card-title">🎯 أهداف الدرس</div>
+      <ul class="objectives-list">
+        <li><span class="obj-icon">١</span> التعرف على برنامج Orange Data Mining وأهميته في تحليل البيانات</li>
+        <li><span class="obj-icon">٢</span> التمييز بين المكوّنات (Widgets) الرئيسية في واجهة البرنامج</li>
+        <li><span class="obj-icon">٣</span> بناء تدفق بيانات بسيط (Workflow) باستخدام Orange</li>
+        <li><span class="obj-icon">٤</span> تحميل مجموعة بيانات واستعراضها بشكل بصري</li>
+        <li><span class="obj-icon">٥</span> تطبيق مبادئ التعلم الآلي باستخدام واجهة بصرية سهلة دون كتابة أكواد</li>
+      </ul>
+    </div>
+    <div class="tip-box">
+      💡 <strong>اسأل نفسك:</strong> كيف تتخذ التطبيقات الذكية قراراتها؟ Orange يساعدنا على فهم هذا بطريقة بصرية دون كتابة أكواد برمجية!
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div id="sec-intro" class="section">
+    <div class="card">
+      <div class="card-title">🍊 ما هو Orange؟</div>
+      <div class="card-body">
+        Orange هو برنامج مفتوح المصدر لتحليل البيانات والتعلم الآلي. يتيح للمستخدم بناء نماذج تحليلية بالسحب والإفلات دون الحاجة لكتابة أكواد برمجية، مما يجعله مثالياً للمبتدئين والطلاب.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ لماذا نستخدم Orange؟</div>
+      <div class="why-grid">
+        <div class="why-item a">
+          <div class="em">🖱️</div>
+          <div class="wt">سهل الاستخدام</div>
+          <div class="ws">سحب وإفلات فقط</div>
+        </div>
+        <div class="why-item b">
+          <div class="em">📊</div>
+          <div class="wt">مرئي وتفاعلي</div>
+          <div class="ws">رسوم بيانية فورية</div>
+        </div>
+        <div class="why-item c">
+          <div class="em">🆓</div>
+          <div class="wt">مجاني تماماً</div>
+          <div class="ws">مفتوح المصدر</div>
+        </div>
+        <div class="why-item d">
+          <div class="em">🤖</div>
+          <div class="wt">تعلم آلي</div>
+          <div class="ws">نماذج ذكاء اصطناعي</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-wrap">
+      <div class="pipe-label-top">🔄 مثال على تدفق عمل (Workflow) في Orange</div>
+      <div class="pipeline">
+        <div class="pipe-node">
+          <div class="pipe-box data">📂 File</div>
+          <div class="pipe-lbl">تحميل بيانات</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node">
+          <div class="pipe-box process">⚙️ Preprocess</div>
+          <div class="pipe-lbl">معالجة</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node">
+          <div class="pipe-box model">🌳 Tree</div>
+          <div class="pipe-lbl">نموذج</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node">
+          <div class="pipe-box visual">📈 Chart</div>
+          <div class="pipe-lbl">عرض النتائج</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGETS -->
+  <div id="sec-widgets" class="section">
+    <div class="card">
+      <div class="card-title">🧩 المكوّنات الأساسية (Widgets)</div>
+      <div class="click-hint">👆 اضغط على أي مكوّن لمعرفة وظيفته</div>
+      <div class="widget-grid">
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">📂</span>
+          <div class="widget-name">File</div>
+          <div class="widget-desc">يستورد ملفات البيانات (CSV, Excel) إلى البرنامج</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">📋</span>
+          <div class="widget-name">Data Table</div>
+          <div class="widget-desc">يعرض البيانات على شكل جدول للمراجعة والفحص</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">📊</span>
+          <div class="widget-name">Distributions</div>
+          <div class="widget-desc">يرسم توزيع القيم في كل عمود من أعمدة البيانات</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">🔵</span>
+          <div class="widget-name">Scatter Plot</div>
+          <div class="widget-desc">يعرض العلاقة بين متغيرين بمخطط نقطي تفاعلي</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">🌳</span>
+          <div class="widget-name">Tree</div>
+          <div class="widget-desc">نموذج تعلم آلي يصنف البيانات باستخدام شجرة القرار</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">✅</span>
+          <div class="widget-name">Test & Score</div>
+          <div class="widget-desc">يقيس دقة النموذج ويعرض نتائج التقييم بالنسبة المئوية</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">🔢</span>
+          <div class="widget-name">k-NN</div>
+          <div class="widget-desc">يصنف البيانات بالاعتماد على أقرب الجيران (K-Nearest Neighbors)</div>
+        </div>
+        <div class="widget-card" onclick="this.classList.toggle('revealed')">
+          <span class="widget-icon">🧹</span>
+          <div class="widget-name">Preprocess</div>
+          <div class="widget-desc">ينظف البيانات ويعالج القيم الناقصة قبل التحليل</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div id="sec-steps" class="section">
+    <div class="card">
+      <div class="card-title">📋 كيف تستخدم Orange خطوة بخطوة</div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">١</div>
+          <div>
+            <div class="step-title">تحميل البرنامج وتشغيله</div>
+            <div class="step-body">افتح Orange من قائمة التطبيقات. ستظهر لك لوحة العمل الفارغة (Canvas) في المنتصف ومكتبة المكوّنات على الجانب.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">٢</div>
+          <div>
+            <div class="step-title">استيراد البيانات</div>
+            <div class="step-body">اسحب مكوّن <strong>File</strong> إلى لوحة العمل، ثم اضغط عليه مرتين لتحديد ملف البيانات (مثلاً ملف CSV يحتوي بيانات الطلاب).</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">٣</div>
+          <div>
+            <div class="step-title">ربط المكوّنات</div>
+            <div class="step-body">اسحب مكوّن <strong>Data Table</strong> إلى لوحة العمل، ثم اربطه بمكوّن File عبر السحب من النقطة في جانب File إلى جانب Data Table.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">٤</div>
+          <div>
+            <div class="step-title">استعراض البيانات بصرياً</div>
+            <div class="step-body">أضف مكوّن <strong>Distributions</strong> أو <strong>Scatter Plot</strong> وربطه بـ File لرؤية توزيع البيانات ورسم العلاقات بين المتغيرات بصرياً.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">٥</div>
+          <div>
+            <div class="step-title">تطبيق نموذج تعلم آلي</div>
+            <div class="step-body">أضف مكوّن <strong>Tree</strong> (شجرة القرار) وربطه بالبيانات، ثم أضف <strong>Test & Score</strong> لقياس دقة النموذج.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">٦</div>
+          <div>
+            <div class="step-title">تفسير النتائج</div>
+            <div class="step-body">اقرأ نسبة الدقة (Accuracy) في Test & Score. كلما اقتربت من 100% كلما كان النموذج أفضل في التنبؤ بالبيانات الجديدة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      🔗 <strong>تذكر:</strong> الخط الواصل بين مكوّنين يُسمى <strong>Connection</strong> ويمثل تدفق البيانات من مكوّن لآخر. يمكنك حذفه بالضغط عليه ثم Delete.
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="sec-quiz" class="section">
+    <div class="score-bar">
+      <span style="font-size:26px;">🏆</span>
+      <div>
+        <div class="score-val" id="score-display">٠ / ٥</div>
+        <div class="score-label">إجاباتك الصحيحة حتى الآن</div>
+      </div>
+    </div>
+
+    <div class="quiz-area">
+
+      <div class="q-block" data-answered="no">
+        <div class="q-text">١. ما نوع البرامج الذي ينتمي إليه Orange Data Mining؟</div>
+        <div class="q-options">
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">أ</span> برامج تصميم الجرافيك</button>
+          <button class="q-opt" onclick="answer(this,true)"><span class="q-letter">ب</span> برامج تحليل البيانات والتعلم الآلي</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ج</span> برامج تحرير الفيديو</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">د</span> برامج الحماية والأمن</button>
+        </div>
+        <div class="q-feedback ok">✅ ممتاز! Orange برنامج متخصص في تحليل البيانات والتعلم الآلي.</div>
+        <div class="q-feedback no">❌ الإجابة الصحيحة: ب — Orange برنامج تحليل بيانات وتعلم آلي.</div>
+      </div>
+
+      <div class="q-block" data-answered="no">
+        <div class="q-text">٢. ما وظيفة مكوّن File في Orange؟</div>
+        <div class="q-options">
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">أ</span> رسم المخططات البيانية</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ب</span> تطبيق نموذج التعلم الآلي</button>
+          <button class="q-opt" onclick="answer(this,true)"><span class="q-letter">ج</span> استيراد ملفات البيانات إلى البرنامج</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">د</span> حفظ النتائج على القرص</button>
+        </div>
+        <div class="q-feedback ok">✅ صحيح! File يُستخدم لتحميل ملفات البيانات مثل CSV وExcel.</div>
+        <div class="q-feedback no">❌ الإجابة الصحيحة: ج — File يستورد ملفات البيانات.</div>
+      </div>
+
+      <div class="q-block" data-answered="no">
+        <div class="q-text">٣. ما المكوّن الذي يُستخدم لعرض العلاقة بين متغيرين على شكل نقاط؟</div>
+        <div class="q-options">
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">أ</span> Data Table</button>
+          <button class="q-opt" onclick="answer(this,true)"><span class="q-letter">ب</span> Scatter Plot</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ج</span> Preprocess</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">د</span> Test & Score</button>
+        </div>
+        <div class="q-feedback ok">✅ أحسنت! Scatter Plot يعرض العلاقة بين متغيرين بمخطط نقطي.</div>
+        <div class="q-feedback no">❌ الإجابة الصحيحة: ب — Scatter Plot هو المخطط النقطي.</div>
+      </div>
+
+      <div class="q-block" data-answered="no">
+        <div class="q-text">٤. ماذا يُسمى الخط الواصل بين مكوّنين في Orange؟</div>
+        <div class="q-options">
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">أ</span> Widget</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ب</span> Canvas</button>
+          <button class="q-opt" onclick="answer(this,true)"><span class="q-letter">ج</span> Connection</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">د</span> Workflow</button>
+        </div>
+        <div class="q-feedback ok">✅ ممتاز! الخط الواصل بين مكوّنين يُسمى Connection.</div>
+        <div class="q-feedback no">❌ الإجابة الصحيحة: ج — الخط الواصل يُسمى Connection.</div>
+      </div>
+
+      <div class="q-block" data-answered="no">
+        <div class="q-text">٥. ما المكوّن الذي يقيس دقة نموذج التعلم الآلي ويعرض النتائج؟</div>
+        <div class="q-options">
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">أ</span> Distributions</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ب</span> Tree</button>
+          <button class="q-opt" onclick="answer(this,false)"><span class="q-letter">ج</span> k-NN</button>
+          <button class="q-opt" onclick="answer(this,true)"><span class="q-letter">د</span> Test & Score</button>
+        </div>
+        <div class="q-feedback ok">✅ ممتاز! Test & Score يقيس دقة النموذج ويعرض نسبة الدقة.</div>
+        <div class="q-feedback no">❌ الإجابة الصحيحة: د — Test & Score يقيّم النموذج.</div>
+      </div>
+
+    </div>
+
+    <div class="final-msg" id="final-msg">
+      <div class="em">🎉</div>
+      <div class="ft" id="final-title">أحسنت!</div>
+      <div class="fs" id="final-sub">لقد أكملت التقييم</div>
+    </div>
+  </div>
+
+  <footer>
+    إعداد: المعلمة تهاني سليم راغب أبو غوش &nbsp;·&nbsp; مبحث المهارات الرقمية &nbsp;·&nbsp; الصف الأول الثانوي
+  </footer>
+
+</div>
+
+<script>
+  var score = 0;
+  var answered = 0;
+  var total = 5;
+  var nums = ['٠','١','٢','٣','٤','٥'];
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function answer(el, correct) {
+    var block = el.closest('.q-block');
+    if (block.dataset.answered === 'yes') return;
+    block.dataset.answered = 'yes';
+    block.querySelectorAll('.q-opt').forEach(function(o){ o.classList.add('disabled'); });
+    answered++;
+    if (correct) {
+      el.classList.add('correct');
+      score++;
+      block.querySelector('.q-feedback.ok').classList.add('show');
+    } else {
+      el.classList.add('wrong');
+      block.querySelector('.q-feedback.no').classList.add('show');
+    }
+    document.getElementById('score-display').textContent = nums[score] + ' / ' + total;
+    if (answered === total) {
+      var msg = document.getElementById('final-msg');
+      var title = document.getElementById('final-title');
+      var sub = document.getElementById('final-sub');
+      msg.classList.add('show');
+      if (score === 5) { title.textContent = '🌟 ممتاز جداً!'; sub.textContent = 'حصلت على العلامة الكاملة!'; }
+      else if (score >= 3) { title.textContent = '👍 جيد!'; sub.textContent = 'أجبت على ' + nums[score] + ' أسئلة صحيحة من ' + total; }
+      else { title.textContent = '💪 حاول مرة أخرى!'; sub.textContent = 'راجع الدرس وأعد المحاولة'; }
+    }
+  }
+</script>
+</body>
+</html>
